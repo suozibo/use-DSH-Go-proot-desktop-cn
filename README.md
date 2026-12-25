@@ -10,7 +10,7 @@
 
 - 🧙 **安装向导**：环境检测（Ubuntu 24.04 LTS + arm64-v8a）→ 许可协议 → 下载资产 → 安装 → 启动即连，全程点几下
 - 🇨🇳 **国内特化**：资产下载自动依次尝试 gh-proxy.com / ghfast.top / ghproxy.net / mirror.ghproxy.com / 直连；apt 换清华源；界面仅简体中文
-- 🖥️ **内置 noVNC**：浏览器里直接操作桌面，支持自适应缩放、仅观看模式、Esc / Tab / Ctrl+Alt+Del
+- 🖥️ **内置 noVNC**：浏览器里直接操作桌面，支持**一键全屏（自动横屏）**、**三种输入模式（实体键鼠 / 触摸屏 / 触控板）**、自适应缩放、仅观看、扩展按键栏
 - 🈶 **完整汉化**：XFCE 全家 25 个组件的中文语言包（从上游 po 编译）+ Noto CJK 字体 + 中文用户目录
 - 🛠️ **proot 专项修复**：TCP dbus 绕过凭据限制、Thunar 双击 I/O 错误修复、关闭合成特效防卡顿、setsid 防 Android 回收连坐
 - 📦 **应用面板**：一键加装 Firefox（arm64 原生 + 中文）和星火应用商店
@@ -88,4 +88,4 @@ Releases 里的 `desktop-assets.tar.gz` 是插件向导的下载目标，**文�
 ## 🔗 相关
 
 - 默认资产仓库：https://github.com/suozibo/use-DSH-Go-proot-desktop-cn
-- tarball SHA-256：`703b4525c991aee24042f2eab2b56ba1272c7e47bd51333aaa517b0a0bfd8b72`
+- tarball SHA-256：`f18d93d1ae27ab56d6dd2f20e88a79a24762e83dad1ef4f380f59bf9981aec29`
