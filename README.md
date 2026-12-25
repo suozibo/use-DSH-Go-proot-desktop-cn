@@ -20,10 +20,38 @@
 - DSH Go 手机 App 自带的 Ubuntu 24.04（arm64）proot 环境
 - 约 1GB 空闲磁盘、可用网络
 
-## 🚀 使用
+## 🚀 安装（三选一）
+
+### 方式一：一键安装命令（Python 3，推荐）
+
+在 DSH Go 的 Ubuntu 终端里粘贴这一行（自动试国内加速通道，下载并解压插件）：
+
+```bash
+python3 <(curl -fsSL https://gh-proxy.com/https://raw.githubusercontent.com/suozibo/use-DSH-Go-proot-desktop-cn/main/repo-assets/install.py)
+```
+
+跑完后按提示到 DSH 网页 **插件 → 添加插件** 选择 `~/dsh-plugins/dsh-proot-desktop` 即可。
+
+> 也可以先下载 [repo-assets/install.py](repo-assets/install.py) 再 `python3 install.py`，支持 `--dir` 指定位置。
+
+### 方式二：一键安装提示词（发给 DSH 的 AI）
+
+把这段话直接发给 DSH Go 里的 AI 助手：
+
+```text
+请帮我安装「手机桌面」插件：从 https://github.com/suozibo/use-DSH-Go-proot-desktop-cn
+下载 use-DSH-Go-proot-desktop-cn.zip（GitHub 不通就用 gh-proxy.com 等加速前缀），
+解压出 dsh-proot-desktop 目录放到 ~/dsh-plugins/，然后用 plugin_manager 安装该本地目录，
+装好后确认侧栏出现「手机桌面」面板，并告诉我向导怎么用。
+```
+
+### 方式三：手动
 
 1. 下载本仓库的 [`use-DSH-Go-proot-desktop-cn.zip`](use-DSH-Go-proot-desktop-cn.zip) 并解压，得到 `dsh-proot-desktop/` 插件目录
 2. DSH 网页 → **插件 → 添加插件** → 选择 `dsh-proot-desktop` 目录
+
+### 装好之后
+
 3. 侧栏出现「**手机桌面**」→ 打开 → 跟随向导（仓库地址已预填本仓库）
 4. 装好后点「进入桌面」，默认 VNC 密码 `170624`
 
@@ -60,4 +88,4 @@ Releases 里的 `desktop-assets.tar.gz` 是插件向导的下载目标，**文�
 ## 🔗 相关
 
 - 默认资产仓库：https://github.com/suozibo/use-DSH-Go-proot-desktop-cn
-- tarball SHA-256：`3011dc68eee1d86a849e2f521b6462e5bf6450dd8a2992471e02039eda7ac38e`
+- tarball SHA-256：`703b4525c991aee24042f2eab2b56ba1272c7e47bd51333aaa517b0a0bfd8b72`
