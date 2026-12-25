@@ -17,6 +17,7 @@ repo-assets/
 ├── novnc/                    # noVNC 1.5.0 core + vendor（MPL-2.0）
 └── manifest.json             # 文件校验清单
 ```
+（所有文件夹都在use-DSH-Go-proot-desktop-cn.zip里面）
 
 ## 发布方式（二选一，向导都支持）
 
