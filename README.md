@@ -88,4 +88,4 @@ Releases 里的 `desktop-assets.tar.gz` 是插件向导的下载目标，**文�
 ## 🔗 相关
 
 - 默认资产仓库：https://github.com/suozibo/use-DSH-Go-proot-desktop-cn
-- tarball SHA-256：`f18d93d1ae27ab56d6dd2f20e88a79a24762e83dad1ef4f380f59bf9981aec29`
+- tarball SHA-256：`0ed22c794f35cf0ffa47aa63131110a3a54d6fe693adf1cca904a81159314508`
