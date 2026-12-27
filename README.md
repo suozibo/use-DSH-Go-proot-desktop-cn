@@ -79,6 +79,33 @@ Releases 里的 `desktop-assets.tar.gz` 是插件向导的下载目标，**文�
 - 换密码：`printf '新密码\n' | vncpasswd -f > ~/.vnc/passwd`
 - 纯软件渲染，无 GPU 加速，看文字办公够用，视频游戏别指望
 
+
+## 🔧 故障排查（proot 特有）
+
+### 星火商店能下载不能安装 / 安装没反应
+proot 里没有 systemd/polkit，商店的提权链会静默失败。v1.2.0 安装脚本已自动修复
+（pkexec 直通、who/loginctl 兜底、sudo 免密、zenity 走 TCP dbus）。
+旧环境手动修复：重跑一次安装向导的「安装桌面」，或执行最新版 `install-desktop.sh`。
+
+### 微信 / QQ / VSCode 等打不开（点了没窗口）
+这类 Electron/Chromium 应用的沙箱需要内核命名空间，proot 不支持，必须 --no-sandbox 启动：
+
+```bash
+proot-launch /opt/apps/com.tencent.wechat/files/wechat
+```
+
+`proot-launch` 是随插件安装的通用兼容启动器（自动注入 --no-sandbox、SwiftShader 软件 GL、TCP dbus）。
+
+**白屏特例（如希沃白板5）**：窗口出来但内容全白 = GPU 渲染路径失效，需强制 SwiftShader：
+`--use-gl=angle --use-angle=swiftshader`（新版 proot-launch 已默认带上）。
+要让它常驻菜单，把对应 .desktop 文件的 Exec 行前面加上 `proot-launch `。
+
+### 双击文件夹报「输入/输出错误」
+Thunar GApplication 握手问题，安装脚本已修（thunar-open 包装）。复发时重跑安装脚本。
+
+### 桌面整个卡住/黑屏但鼠标能动
+多为 Android 冻结了 DSH Go 后台。把 DSH Go 挂小窗保活。
+
 ## 📄 许可
 
 - 插件与脚本：MIT
@@ -88,4 +115,4 @@ Releases 里的 `desktop-assets.tar.gz` 是插件向导的下载目标，**文�
 ## 🔗 相关
 
 - 默认资产仓库：https://github.com/suozibo/use-DSH-Go-proot-desktop-cn
-- tarball SHA-256：`0ed22c794f35cf0ffa47aa63131110a3a54d6fe693adf1cca904a81159314508`
+- tarball SHA-256：`b22999a24cdc211ddfd52c6f77ee7ccfa28573db14445fb1ff3347742485cd23`
